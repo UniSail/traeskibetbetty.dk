@@ -12,7 +12,7 @@ services:
       - --port
       - "1313"
       - --disableFastRender
-      - --buildDrafts
+      - --buildDrafts # kladder vises, så bestyrelsen kan læse et referat før det udgives
       - --baseURL
       - ${HUGO_BASEURL}
       - --appendPort=false
@@ -33,6 +33,9 @@ services:
     environment:
       TS_AUTHKEY: ${TS_AUTHKEY}
       TS_STATE_DIR: /var/lib/tailscale
+      # ja: på internettet via Funnel (fx når bestyrelsen skal læse et udkast); ellers kun tailnettet.
+      # Skiftes med ./offentlig.sh til|fra, som også husker valget i .env.
+      OFFENTLIG: ${OFFENTLIG:-nej}
 
     volumes:
       - ./.tailscale:/var/lib/tailscale
@@ -55,7 +58,11 @@ services:
           --authkey="$${TS_AUTHKEY}" \
           --hostname=traeskibetbetty
 
-        tailscale funnel --bg 1313
+        if [ "$${OFFENTLIG}" = ja ]; then
+          tailscale funnel --bg 1313
+        else
+          tailscale serve --bg 1313
+        fi
 
         wait
 
