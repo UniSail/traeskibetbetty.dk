@@ -1,0 +1,28 @@
+<footer class="bund">
+  <div class="bredde">
+    {{ with resources.Get "img/betty_favicon.png" }}{{ $t := .Resize "240x webp" }}<img class="tegning" src="{{ $t.RelPermalink }}" width="120" height="120" alt="Tegning af Træskibet Betty">{{ end }}
+    <div>
+      <h2>Træskibet Betty</h2>
+      <p>Vi holder til i Aalborg og er en forening for unge og studerende, der sejler og passer på Betty sammen. Kom og vær med!</p>
+    </div>
+    <div>
+      <h2>Kontakt</h2>
+      <ul>
+        <li><a href="{{ site.Params.instagram }}">Instagram: traeskibet.betty</a></li>
+        <li>{{ site.Params.adresse }}</li>
+        <li><a href="{{ "kontakt/" | relURL }}">Kontakt os</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Genveje</h2>
+      <ul>
+        <li><a href="{{ "posts/indmeldelse/" | relURL }}">Bliv medlem</a></li>
+        <li><a href="{{ "for-medlemmer/" | relURL }}">For medlemmer</a></li>
+        <li><a href="{{ site.Params.opgaver }}">Opgaver på Betty</a></li>
+        <li><a href="{{ site.Params.aarshjulet }}">Årshjulet</a></li>
+        <li><a href="{{ "posts/nyheder/" | relURL }}">Referater</a></li>
+        <li><a href="{{ "privatlivspolitik/" | relURL }}">Privatlivspolitik</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>

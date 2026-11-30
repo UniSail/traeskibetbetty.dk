@@ -1,0 +1,15 @@
+{{ define "main" }}
+<article class="side">
+  <div class="bredde smal">
+    {{ partial "krumme.html" . }}
+    <h1>{{ .Title }}</h1>
+    {{ if and (not .Date.IsZero) (eq .Section "posts") }}<p class="meta">{{ .Date | time.Format ":date_long" }}</p>{{ end }}
+    {{ with .Params.cover.image }}<figure class="cover">{{ partial "billede.html" (dict "sti" . "bredde" 1200 "alt" "") }}</figure>{{ end }}
+    {{ if and .Params.ShowToc (gt (len .TableOfContents) 80) }}
+    <details class="toc"{{ if .Params.TocOpen }} open{{ end }}><summary>Indhold</summary>{{ .TableOfContents }}</details>
+    {{ end }}
+    <div class="indhold">{{ .Content }}</div>
+    {{ partial "foreslaa.html" . }}
+  </div>
+</article>
+{{ end }}

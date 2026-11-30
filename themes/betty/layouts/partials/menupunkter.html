@@ -1,0 +1,7 @@
+{{- $side := . -}}
+<ul>
+  {{- range site.Menus.main }}
+  {{- $aktiv := or ($side.IsMenuCurrent "main" .) ($side.HasMenuCurrent "main" .) (and $side.IsHome (eq .URL "/")) }}
+  <li><a href="{{ .URL | relURL }}"{{ if eq .Identifier "for-medlemmer" }} class="knap lille"{{ end }}{{ if $aktiv }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+  {{- end }}
+</ul>

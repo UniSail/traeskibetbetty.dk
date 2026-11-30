@@ -1,0 +1,69 @@
+{{ define "main" }}
+<section class="helt" aria-label="Velkommen">
+  {{ partial "billede.html" (dict "sti" "img/betty_Cover.png" "bredde" 1600 "alt" "Betty i solnedgang med sejlene beslået") }}
+  <div class="tekst">
+    <h1>Velkommen ombord</h1>
+    <p>Et sejlende fællesskab</p>
+  </div>
+</section>
+
+<section class="afsnit">
+  <div class="bredde to-spalter">
+    <div class="indhold">
+      {{ .Content }}
+      <p><a class="knap" href="{{ "posts/indmeldelse/" | relURL }}">Indmeld dig her</a></p>
+    </div>
+    {{ partial "billede.html" (dict "sti" "img/Fællesbillede.jpg" "bredde" 900 "alt" "Medlemmer af UniSail samlet på Betty") }}
+  </div>
+</section>
+
+<section class="boelge">
+  <div class="bredde">
+    <h2>Hvem er Træskibet Betty?</h2>
+    <p>Træskibet Betty er bygget i 1913 i Esbjerg og ejes af foreningen UniSail. Foreningen drives af frivillige, især studerende, der engagerer sig i sejlads, skibsbevaring og at skabe gode oplevelser. Vi mødes ugentligt til sejlads i sommerhalvåret og til vedligeholdelse i vinterhalvåret, og Betty er et socialt samlingspunkt hele året.</p>
+    <p><a class="knap" href="{{ "posts/skibet/" | relURL }}">Om Træskibet Betty</a></p>
+  </div>
+</section>
+
+<section class="afsnit">
+  <div class="bredde">
+    <h2 style="text-align:center;margin-top:24px">Kommende aktiviteter</h2>
+    <ul class="kort-gitter">
+      {{ with site.GetPage "/posts/sommertogter 2026" }}
+      <li class="kort">
+        {{ partial "billede.html" (dict "sti" "img/Tall_ship_race.png" "bredde" 160 "alt" "" "klasse" "ikon") }}
+        <h3>Sommertogter</h3>
+        <p>Togtplanen for sommeren, og hvordan du kommer med.</p>
+        <a class="knap lille" href="{{ .RelPermalink }}">Læs mere</a>
+      </li>
+      {{ end }}
+      <li class="kort">
+        {{ partial "billede.html" (dict "sti" "img/kristiansand2023.jpg" "bredde" 160 "alt" "" "klasse" "ikon") }}
+        <h3>Årshjulet</h3>
+        <p>Hvad vi laver på Betty i løbet af året, og hvad der er planlagt de kommende år.</p>
+        <a class="knap lille" href="{{ site.Params.aarshjulet }}">Se Årshjulet</a>
+      </li>
+      <li class="kort">
+        {{ partial "billede.html" (dict "sti" "img/shipwright-hard-work-repairing-wooden-ship-harbor_14117-558464.jpg" "bredde" 160 "alt" "" "klasse" "ikon") }}
+        <h3>Opgaver på Betty</h3>
+        <p>Find noget at lave på skibet, og tag en Opgave uden at oprette en konto.</p>
+        <a class="knap lille" href="{{ site.Params.opgaver }}">Find en Opgave</a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="afsnit" style="padding-top:0">
+  <div class="bredde kort-gitter" style="grid-template-columns:repeat(auto-fit,minmax(18rem,1fr))">
+    {{ partial "billedkort.html" (dict "titel" "Bestyrelsesmøder" "tekst" "Læs referater fra bestyrelsesmøderne." "link" ("posts/nyheder/" | relURL) "billede" "img/Meeting.png") }}
+    {{ partial "billedkort.html" (dict "titel" "Arbejdshold og guides" "tekst" "Guides til skibets arbejdsopgaver, hold for hold." "link" ("posts/arbejdshold/" | relURL) "billede" "img/Elektronik_Cover.png") }}
+  </div>
+</section>
+
+<section class="afsnit" style="padding-top:0">
+  <div class="bredde smal">
+    <h2>Følg med</h2>
+    <p>Følg <a href="{{ site.Params.instagram }}">traeskibet.betty på Instagram</a>, hvor du kan opleve alt fra behind the scenes til opslag fra togterne.</p>
+  </div>
+</section>
+{{ end }}

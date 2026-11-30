@@ -1,0 +1,3 @@
+{{- with .File -}}{{- with site.Params.editPost -}}
+<p class="forslag"><a href="{{ .URL }}/{{ $.File.Path | replaceRE " " "%20" }}">{{ .Text }}</a></p>
+{{- end -}}{{- end -}}

@@ -1,0 +1,7 @@
+{{- /* Brødkrummer: Forside › Afsnit › Side. Den øverste "Posts"-mappe springes over. */ -}}
+{{- if not .IsHome -}}
+<nav class="krumme" aria-label="Brødkrummer">
+  <a href="{{ "/" | relURL }}">Forside</a>
+  {{- range .Ancestors.Reverse }}{{ if and (not .IsHome) (ne .RelPermalink "/posts/") }} › <a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}{{ end }}
+</nav>
+{{- end -}}

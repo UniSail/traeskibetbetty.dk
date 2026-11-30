@@ -1,0 +1,25 @@
+{{ define "main" }}
+<section class="side">
+  <div class="bredde">
+    <div class="smal">
+      {{ partial "krumme.html" . }}
+      <h1>{{ .Title }}</h1>
+      {{ with .Params.cover.image }}<figure class="cover">{{ partial "billede.html" (dict "sti" . "bredde" 1200 "alt" "") }}</figure>{{ end }}
+      <div class="indhold">{{ .Content }}</div>
+    </div>
+    {{ $boern := union .Sections .RegularPages }}
+    {{ with $boern }}
+    <ul class="kort-gitter" style="margin-top:32px">
+      {{ range .ByWeight }}
+      <li class="kort">
+        <h3>{{ .Title }}</h3>
+        {{ with .Description }}<p>{{ . }}</p>{{ else }}<p>{{ .Summary | plainify | truncate 120 }}</p>{{ end }}
+        <a class="knap lille" href="{{ .RelPermalink }}">Læs mere</a>
+      </li>
+      {{ end }}
+    </ul>
+    {{ end }}
+    <div class="smal">{{ partial "foreslaa.html" . }}</div>
+  </div>
+</section>
+{{ end }}

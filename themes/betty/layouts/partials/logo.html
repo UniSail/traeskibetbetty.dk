@@ -1,0 +1,4 @@
+{{- with resources.Get "img/betty_navneskilt.png" -}}
+{{- $l := .Resize "240x webp" -}}
+<img src="{{ $l.RelPermalink }}" width="{{ div $l.Width 2 }}" height="{{ div $l.Height 2 }}" alt="Betty">
+{{- end -}}

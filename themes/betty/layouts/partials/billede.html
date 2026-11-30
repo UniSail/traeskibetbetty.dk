@@ -1,0 +1,9 @@
+{{- /* Et billede fra static/img, skaleret af Hugo. Brug: partial "billede.html" (dict "sti" "img/x.jpg" "bredde" 1200 "alt" "…" "klasse" "") */ -}}
+{{- $sti := strings.TrimPrefix "/" .sti -}}
+{{- with resources.Get $sti -}}
+  {{- $b := . -}}
+  {{- if gt .Width $.bredde }}{{ $b = .Resize (printf "%dx webp q80" $.bredde) }}{{ else }}{{ $b = .Process "webp q80" }}{{ end -}}
+  <img src="{{ $b.RelPermalink }}" width="{{ $b.Width }}" height="{{ $b.Height }}" alt="{{ $.alt }}"{{ with $.klasse }} class="{{ . }}"{{ end }} loading="lazy" decoding="async">
+{{- else -}}
+  <img src="{{ $sti | relURL }}" alt="{{ $.alt }}"{{ with $.klasse }} class="{{ . }}"{{ end }} loading="lazy">
+{{- end -}}

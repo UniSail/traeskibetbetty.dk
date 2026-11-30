@@ -1,0 +1,7 @@
+<a class="billedkort" href="{{ .link }}">
+  {{ partial "billede.html" (dict "sti" .billede "bredde" 900 "alt" "") }}
+  <span class="tekst">
+    <span><h2>{{ .titel }}</h2><p>{{ .tekst }}</p></span>
+    <span class="mere">Læs mere →</span>
+  </span>
+</a>

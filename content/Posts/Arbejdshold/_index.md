@@ -2,6 +2,8 @@
 date: "2024-10-27"
 draft: false
 title: "Arbejdshold"
+layout: guides
+description: "Guides til skibets arbejdsopgaver, hold for hold."
 ShowToc: true
 cover:
   image: "img/shipwright-hard-work-repairing-wooden-ship-harbor_14117-558464.jpg"

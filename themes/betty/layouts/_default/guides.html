@@ -1,0 +1,26 @@
+{{ define "main" }}
+{{- /* Arbejdsholdene: indledningen og en fold-ud pr. hold med holdets sider, som i Betty 2.0's "Guides til arbejdsopgaver". */ -}}
+<section class="side">
+  <div class="bredde smal">
+    {{ partial "krumme.html" . }}
+    <h1>{{ .Title }}</h1>
+    <div class="indhold">{{ .Content }}</div>
+    <h2>Guides, hold for hold</h2>
+    <div class="fold">
+      {{ range .Sections }}
+      <details>
+        <summary>{{ .Title }}</summary>
+        {{ with .Summary }}<p class="intro">{{ . | plainify | truncate 200 }}</p>{{ end }}
+        <ul class="raekker">
+          <li><span class="titel">Om holdet</span><a class="knap lille" href="{{ .RelPermalink }}">Åbn</a></li>
+          {{ range .RegularPages }}
+          <li><span class="titel">{{ .Title }}</span><a class="knap lille" href="{{ .RelPermalink }}">Åbn</a></li>
+          {{ end }}
+        </ul>
+      </details>
+      {{ end }}
+    </div>
+    {{ partial "foreslaa.html" . }}
+  </div>
+</section>
+{{ end }}

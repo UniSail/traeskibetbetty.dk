@@ -1,0 +1,19 @@
+{{ define "main" }}
+<section class="side">
+  <div class="bredde">
+    <div class="smal">
+      <h1>{{ .Title }}</h1>
+      <div class="indhold"><p>Her finder du det, du skal bruge som medlem: referater, guides til arbejdet, Opgaverne på Betty og Årshjulet.</p></div>
+    </div>
+    <div class="kort-gitter" style="grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));margin-top:24px">
+      {{ partial "billedkort.html" (dict "titel" "Bestyrelsesmøder" "tekst" "Referater fra bestyrelsesmøderne." "link" ("posts/nyheder/" | relURL) "billede" "img/Meeting.png") }}
+      {{ partial "billedkort.html" (dict "titel" "Arbejdshold og guides" "tekst" "Guides til skibets arbejdsopgaver." "link" ("posts/arbejdshold/" | relURL) "billede" "img/Elektronik_Cover.png") }}
+      {{ partial "billedkort.html" (dict "titel" "Opgaver på Betty" "tekst" "Tag en Opgave uden at oprette en konto." "link" site.Params.opgaver "billede" "img/shipwright-hard-work-repairing-wooden-ship-harbor_14117-558464.jpg") }}
+      {{ partial "billedkort.html" (dict "titel" "Årshjulet" "tekst" "Året på Betty og de kommende år." "link" site.Params.aarshjulet "billede" "img/kristiansand2023.jpg") }}
+    </div>
+    <div class="smal" style="margin-top:16px">
+      <div class="indhold">{{ .Content }}</div>
+    </div>
+  </div>
+</section>
+{{ end }}

@@ -1,0 +1,25 @@
+{{ define "main" }}
+{{- /* Referaterne: én fold-ud pr. år, nyeste øverst og åben. Et nyt referat er bare en ny fil i content/Posts/Nyheder/. */ -}}
+<section class="side">
+  <div class="bredde smal">
+    {{ partial "krumme.html" . }}
+    <h1>{{ .Title }}</h1>
+    <div class="indhold">{{ .Content }}</div>
+    <div class="fold">
+      {{ range $i, $aar := .RegularPages.GroupByDate "2006" }}
+      <details{{ if eq $i 0 }} open{{ end }}>
+        <summary>{{ $aar.Key }}</summary>
+        <ul class="raekker">
+          {{ range $aar.Pages }}
+          <li><span class="titel">{{ .Title }}</span><a class="knap lille" href="{{ .RelPermalink }}">Læs referatet</a></li>
+          {{ end }}
+        </ul>
+      </details>
+      {{ end }}
+    </div>
+    {{ range .Sections }}
+    <p style="margin-top:24px"><a href="{{ .RelPermalink }}">{{ .Title }}</a></p>
+    {{ end }}
+  </div>
+</section>
+{{ end }}

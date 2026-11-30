@@ -1,0 +1,11 @@
+{{- /* Marineblå top med navneskiltet og menuen. På smalle skærme ligger menuen i en fold-ud (ingen JavaScript). */ -}}
+<header class="top">
+  <div class="bredde">
+    <a class="logo" href="{{ "/" | relURL }}" aria-label="Træskibet Betty, forsiden">{{ partial "logo.html" . }}</a>
+    <nav class="menu bred" aria-label="Hovedmenu">{{ partial "menupunkter.html" . }}</nav>
+    <details class="menu-smal">
+      <summary class="menu-knap">Menu</summary>
+      <nav class="menu" aria-label="Hovedmenu">{{ partial "menupunkter.html" . }}</nav>
+    </details>
+  </div>
+</header>
