@@ -5,4 +5,5 @@ public
 .vscode
 *.txt
 .env
-.tailscale/resources/
+.tailscale/
+resources/
