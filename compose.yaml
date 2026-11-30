@@ -12,7 +12,6 @@ services:
       - --port
       - "1313"
       - --disableFastRender
-      - --buildDrafts
       - --baseURL
       - ${HUGO_BASEURL}
       - --appendPort=false
