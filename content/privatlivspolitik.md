@@ -5,7 +5,7 @@ description: "Hvilke oplysninger UniSail gemmer om dig, og hvad vi bruger dem ti
 
 ## Hjemmesiden
 
-Hjemmesiden sætter ingen cookies og bruger ingen sporing eller statistik. Når du åbner en side med aktivitetskalenderen, henter din browser aktiviteterne direkte fra MinForening. Indmeldelse og tilmelding til togter sker i formularer hos Google.
+Hjemmesiden selv sætter ingen cookies og bruger ingen sporing eller statistik. Den ligger hos GitHub Pages, som registrerer besøg af hensyn til driften og sikkerheden. Nogle sider viser indhold fra andre tjenester: regneark fra Google, 3D-modeller af Betty fra Sketchfab og en tegning fra Figma. Når du åbner de sider, kan tjenesterne sætte cookies efter deres egne regler. Når du åbner en side med aktivitetskalenderen, henter din browser aktiviteterne direkte fra MinForening. Indmeldelse og tilmelding til togter sker i formularer hos Google.
 
 ## Opgaverne på Betty
 

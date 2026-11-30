@@ -15,7 +15,7 @@ params:
   instagram: "https://www.instagram.com/traeskibet.betty/"
   facebook: "https://www.facebook.com/BettyAfAalborg"
   facebookGruppe: "https://www.facebook.com/groups/BettyAfAalborg" # den interne gruppe for medlemmer
-  adresse: "Skudehavnen, Aalborg"
+  adresse: "Ved kajen under Limfjordsbroen, Aalborg"
   editPost:
     URL: "https://github.com/UniSail/traeskibetbetty.dk/tree/main/content"
     Text: "Foreslå ændringer"
