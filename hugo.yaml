@@ -30,9 +30,10 @@ module:
 
 menu:
   main:
-    - identifier: forside
-      name: Forside
-      url: /
+    # Forsiden nås via navneskiltet; Opgaverne skal være lige ved hånden.
+    - identifier: opgaver
+      name: Opgaver
+      url: https://unisail-opgaver.sapsucker-daggertooth.ts.net/
       weight: 1
     - identifier: bliv-medlem
       name: Bliv medlem
