@@ -9,6 +9,7 @@
       <h2>Kontakt</h2>
       <ul>
         <li><a href="{{ site.Params.instagram }}">Instagram: traeskibet.betty</a></li>
+        {{ with site.Params.facebook }}<li><a href="{{ . }}">Facebook</a></li>{{ end }}
         <li>{{ site.Params.adresse }}</li>
         <li><a href="{{ "kontakt/" | relURL }}">Kontakt os</a></li>
       </ul>

@@ -82,7 +82,7 @@ a:hover { color: var(--hav-moerk); }
 img { max-width: 100%; height: auto; }
 .skjult { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .bredde { width: 100%; max-width: 72rem; margin: 0 auto; padding-inline: 16px; }
-.smal { max-width: 46rem; }
+.smal { max-width: 46rem; } /* tekstspalte, venstrestillet som logoet */
 
 /* --- Knapper: orange med mørk tekst --- */
 .knap {
@@ -126,7 +126,7 @@ img { max-width: 100%; height: auto; }
 .helt h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); margin: 0; text-shadow: 0 2px 12px rgb(0 0 0 / .45); }
 .helt p { margin: .2em 0 0; font-family: "Lora", Georgia, serif; font-style: italic; font-size: clamp(1.1rem, 2.5vw, 1.5rem); text-shadow: 0 2px 10px rgb(0 0 0 / .5); }
 .afsnit { padding-block: 48px; }
-.to-spalter { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; }
+.to-spalter { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: start; }
 .to-spalter > * { min-width: 0; }
 .to-spalter img { border-radius: 10px; box-shadow: var(--skygge); width: 100%; }
 @media (max-width: 48em) { .to-spalter { grid-template-columns: 1fr; gap: 24px; } }
@@ -204,3 +204,7 @@ a.billedkort:hover .tekst { background: rgb(27 38 51 / .5); }
 .bund .tegning { width: 120px; background: #ffffff; border-radius: 50%; padding: 6px; }
 @media (max-width: 48em) { .bund .bredde { grid-template-columns: 1fr 1fr; } .bund .tegning { width: 96px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Kalenderen (shortcode) i Bettys farver: dens grønne har for lav kontrast */
+.calendar-widget .calendar-event { border-left-color: var(--mellem-blaa); background: var(--grund); }
+.calendar-widget .calendar-event-title { color: var(--hav-moerk); }

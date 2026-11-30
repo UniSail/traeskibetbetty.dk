@@ -54,16 +54,16 @@
 </section>
 
 <section class="afsnit" style="padding-top:0">
-  <div class="bredde kort-gitter" style="grid-template-columns:repeat(auto-fit,minmax(18rem,1fr))">
+  <div class="bredde"><div class="kort-gitter" style="grid-template-columns:repeat(auto-fit,minmax(18rem,1fr))">
     {{ partial "billedkort.html" (dict "titel" "Bestyrelsesmøder" "tekst" "Læs referater fra bestyrelsesmøderne." "link" ("posts/nyheder/" | relURL) "billede" "img/Meeting.png") }}
     {{ partial "billedkort.html" (dict "titel" "Arbejdshold og guides" "tekst" "Guides til skibets arbejdsopgaver, hold for hold." "link" ("posts/arbejdshold/" | relURL) "billede" "img/Elektronik_Cover.png") }}
-  </div>
+  </div></div>
 </section>
 
 <section class="afsnit" style="padding-top:0">
-  <div class="bredde smal">
+  <div class="bredde"><div class="smal">
     <h2>Følg med</h2>
-    <p>Følg <a href="{{ site.Params.instagram }}">traeskibet.betty på Instagram</a>, hvor du kan opleve alt fra behind the scenes til opslag fra togterne.</p>
-  </div>
+    <p>Følg <a href="{{ site.Params.instagram }}">traeskibet.betty på Instagram</a>, hvor du kan opleve alt fra behind the scenes til opslag fra togterne.{{ with site.Params.facebook }} Følg også med på <a href="{{ . }}">Facebook</a>, hvor vi lægger begivenheder og kommende aktiviteter op.{{ end }}</p>
+  </div></div>
 </section>
 {{ end }}

@@ -1,7 +1,7 @@
 {{ define "main" }}
 {{- /* Referaterne: én fold-ud pr. år, nyeste øverst og åben. Et nyt referat er bare en ny fil i content/Posts/Nyheder/. */ -}}
 <section class="side">
-  <div class="bredde smal">
+  <div class="bredde"><div class="smal">
     {{ partial "krumme.html" . }}
     <h1>{{ .Title }}</h1>
     <div class="indhold">{{ .Content }}</div>
@@ -20,6 +20,6 @@
     {{ range .Sections }}
     <p style="margin-top:24px"><a href="{{ .RelPermalink }}">{{ .Title }}</a></p>
     {{ end }}
-  </div>
+  </div></div>
 </section>
 {{ end }}

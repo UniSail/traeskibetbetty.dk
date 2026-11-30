@@ -1,6 +1,6 @@
 {{ define "main" }}
 <article class="side">
-  <div class="bredde smal">
+  <div class="bredde"><div class="smal">
     {{ partial "krumme.html" . }}
     <h1>{{ .Title }}</h1>
     {{ if and (not .Date.IsZero) (eq .Section "posts") }}<p class="meta">{{ .Date | time.Format ":date_long" }}</p>{{ end }}
@@ -10,6 +10,6 @@
     {{ end }}
     <div class="indhold">{{ .Content }}</div>
     {{ partial "foreslaa.html" . }}
-  </div>
+  </div></div>
 </article>
 {{ end }}
