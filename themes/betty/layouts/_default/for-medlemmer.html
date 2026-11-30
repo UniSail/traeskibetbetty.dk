@@ -3,7 +3,7 @@
   <div class="bredde">
     <div class="smal">
       <h1>{{ .Title }}</h1>
-      <div class="indhold"><p>Her finder du det, du skal bruge som medlem: referater, guides til arbejdet, Opgaverne på Betty og Årshjulet.</p></div>
+      <div class="indhold"><p>Her finder du det, du skal bruge som medlem: referater, guides til arbejdet, Opgaverne på Betty og Årshjulet.{{ with site.Params.facebookGruppe }} Snak med de andre i <a href="{{ . }}">medlemmernes Facebookgruppe</a>.{{ end }}</p></div>
     </div>
     <div class="kort-gitter" style="grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));margin-top:24px">
       {{ partial "billedkort.html" (dict "titel" "Bestyrelsesmøder" "tekst" "Referater fra bestyrelsesmøderne." "link" ("posts/nyheder/" | relURL) "billede" "img/Meeting.png") }}

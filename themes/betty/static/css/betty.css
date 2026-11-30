@@ -82,7 +82,7 @@ a:hover { color: var(--hav-moerk); }
 img { max-width: 100%; height: auto; }
 .skjult { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .bredde { width: 100%; max-width: 72rem; margin: 0 auto; padding-inline: 16px; }
-.smal { max-width: 46rem; } /* tekstspalte, venstrestillet som logoet */
+.smal { max-width: 46rem; margin-inline: auto; } /* tekstspalte, centreret når der er plads */
 
 /* --- Knapper: orange med mørk tekst --- */
 .knap {
